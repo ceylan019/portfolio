@@ -8,7 +8,7 @@ const UNDETECTED: ReadonlySet<unknown> = new Set(['Survived', 'NoCoverage']);
 /**
  * Summarizes a mutation-testing-report-schema JSON (Stryker's json reporter).
  * Verified against mutation-testing-report-schema 3.8.4 (installed by
- * @stryker-mutator/core 10.0.0): report.files is a dictionary keyed by file
+ * @stryker-mutator/core 10.2.0): report.files is a dictionary keyed by file
  * path, each file has a mutants array, and each mutant's status is one of
  * Killed, Survived, NoCoverage, CompileError, RuntimeError, Timeout, Ignored
  * or Pending. Killed and Timeout count as detected. Survived and NoCoverage

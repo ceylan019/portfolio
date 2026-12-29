@@ -27,10 +27,6 @@
 
 GitHub disables scheduled workflows in public repositories after 60 days without activity. The `keepalive` workflow re-enables them monthly. To check: Actions tab, each workflow shows "This scheduled workflow is disabled" if it was disabled. Re-enable with `gh workflow enable <file>`.
 
-## Mutation testing runner patch
-
-`@stryker-mutator/vitest-runner` 10.0.0 is patched with `pnpm patch` (`patches/@stryker-mutator__vitest-runner@10.0.0.patch`) because it joins nested test names with a space while Vitest 5 matches them joined with " > ", which silently skipped every test inside a `describe` block. Remove the patch (and the `patchedDependencies` entry in `package.json`) once a released runner joins names with " > ", then run `pnpm test:mutation` again and confirm the score does not change.
-
 ## Photos and personal data
 
 - Committed files stay in public git history forever. Removing a file later requires rewriting history, and forks may keep copies.
