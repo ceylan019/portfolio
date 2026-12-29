@@ -11,4 +11,4 @@ cv: tests/fixtures/content/assets/cv.pdf
 availability: Based in Fixture City, open to remote. Available from November.
 showAvailability: true
 ---
-For five years I have tested web and API products in small teams. Long link for wrapping checks: https://example.com/a/really/long/path/that/should/wrap/instead/of/scrolling/sideways/on/small/phones.
+For five years I have tested web and API products in small teams. Long link for wrapping checks: [example.com/a/really/long/path/that/should/wrap/instead/of/scrolling/sideways/on/small/android/phones](https://example.com/a/really/long/path/that/should/wrap/instead/of/scrolling/sideways/on/small/android/phones).

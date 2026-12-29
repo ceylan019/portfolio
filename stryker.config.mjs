@@ -1,6 +1,6 @@
 // Mutation testing covers business logic in src/lib only (decision 0003).
 // Every key below was checked against the installed @stryker-mutator/core
-// 10.0.0 option schema and @stryker-mutator/vitest-runner 10.0.0 schema.
+// 10.2.0 option schema and @stryker-mutator/vitest-runner 10.2.0 schema.
 const dashboard = process.env.STRYKER_DASHBOARD_API_KEY && process.env.GITHUB_SHA;
 
 /** @type {import('@stryker-mutator/api/core').PartialStrykerOptions} */
@@ -12,8 +12,6 @@ export default {
   testRunner: 'vitest',
   vitest: { configFile: 'vitest.unit.config.ts', related: false },
   mutate: ['src/lib/**/*.ts', '!src/lib/brush-*.ts', '!src/lib/content.ts'],
-  // Per-test coverage relies on patches/@stryker-mutator__vitest-runner@10.0.0.patch:
-  // Vitest 5 matches test names as "describe > test", the runner as "describe test".
   // Static mutants (module-level values such as the gate regexes) are tested too.
   ignoreStatic: false,
   // Static mutants are most of the run time, and Stryker warns about that on
