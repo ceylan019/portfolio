@@ -55,6 +55,37 @@ test('@REQ-PREV-01 the ring and photo stay on canvas for a 40-character name, sa
   }
 });
 
+function inkBounds(data: Buffer, info: { width: number; height: number; channels: number }, fromX: number): { left: number; right: number } {
+  const background = [0xff, 0xf6, 0xf5];
+  let left = info.width;
+  let right = -1;
+  for (let y = 0; y < info.height; y++) {
+    for (let x = fromX; x < info.width; x++) {
+      const i = (y * info.width + x) * info.channels;
+      if (background.some((value, channel) => Math.abs(data[i + channel]! - value) > 8)) {
+        left = Math.min(left, x);
+        right = Math.max(right, x);
+      }
+    }
+  }
+  return { left, right };
+}
+
+test('@REQ-PREV-01 the whole ring sits inside the right margin of the preview card', async () => {
+  const photoPng = await sharp({ create: { width: 400, height: 400, channels: 3, background: '#F2B9C4' } }).png().toBuffer();
+  const fonts = { medium: readFileSync('src/og/fonts/SchibstedGrotesk-Medium.ttf'), bold: readFileSync('src/og/fonts/SchibstedGrotesk-ExtraBold.ttf') };
+  const ring = await sharp(Buffer.from(ringSvg({ size: 400 }))).flatten({ background: '#FFF6F5' }).raw().toBuffer({ resolveWithObject: true });
+  const drawn = inkBounds(ring.data, ring.info, 0);
+
+  for (const name of ['Persephone Vasquez-Montenegro Fitzgerald', 'Ceylan Akyol']) {
+    const png = await renderOgCard({ name, title: 'QA Automation Engineer', site: 'ceylan-akyol.example.workers.dev', photoPng, fonts });
+    const { data, info } = await sharp(png).raw().toBuffer({ resolveWithObject: true });
+    const placed = inkBounds(data, info, 704);
+    expect(placed.right).toBeLessThan(1104);
+    expect(Math.abs(placed.right - placed.left - (drawn.right - drawn.left))).toBeLessThanOrEqual(2);
+  }
+});
+
 // src/og/profile-photo.ts used to resolve the photo path itself,
 // implementing only the relative-path half of the codebase's convention. A leading-slash
 // path (what Pages CMS writes, .pages.yml's media.output is /src/assets/uploads) resolved

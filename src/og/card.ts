@@ -43,7 +43,7 @@ export function nameFontSize(name: string): number {
  * rasterizes it to PNG, because satori itself only emits SVG. */
 export async function renderOgCard(input: { name: string; title: string; site: string; photoPng: Buffer; fonts: { medium: Buffer; bold: Buffer } }): Promise<Buffer> {
   const fontSize = nameFontSize(input.name);
-  const tree = h('div', { width: 1200, height: 630, display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 96px', background: '#FFF6F5', color: '#2C1822', fontFamily: 'Schibsted Grotesk' }, [
+  const tree = h('div', { boxSizing: 'border-box', width: 1200, height: 630, display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 96px', background: '#FFF6F5', color: '#2C1822', fontFamily: 'Schibsted Grotesk' }, [
     h('div', { display: 'flex', flexDirection: 'column', maxWidth: TEXT_COL_MAX_WIDTH, flexShrink: 0 }, [
       h('div', { fontSize, fontWeight: 800, lineHeight: 0.92, letterSpacing: -Math.round(fontSize * 0.035) }, input.name),
       h('div', { fontSize: 36, fontWeight: 500, marginTop: 32 }, input.title),
