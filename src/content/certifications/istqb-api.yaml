@@ -1,5 +1,6 @@
 name: "AT*SQA API Testing: REST API, gRPC and graphQL Micro-Credential"
-issuer: ISTQB
+issuer: AT*SQA
 issueDate: 2026-08-02
+verifyUrl: https://atsqa.org/certified-testers/profile/c5f3f90bd24d4d60a6733c6664ea4ade
 certificateImage: /src/assets/uploads/atsqa-api-testing.webp
 certificate: /src/assets/uploads/atsqa-api-testing.pdf
